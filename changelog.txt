@@ -1,0 +1,16 @@
+Warped Blocks Changelog
+=======================
+
+1.0.2-Forge-mc1.20.1
+--------------------
+Changes
+ - New mod icon.
+ - Fixed the block names: "Warped Polished Netherrack" is now "Polished Warped Netherrack" and "Warped Chiseled Netherrack" is now "Chiseled Warped Netherrack", including their stairs, slabs, walls, buttons and pressure plates. The renamed blocks have new IDs, so blocks from 1.0.1 in existing worlds will disappear.
+ - Buttons, pressure plates and the chiseled block now sound like netherrack instead of stone.
+ - Updated the mod description.
+
+1.0.1-Forge-mc1.20.1
+--------------------
+New
+ - Warped Netherrack with stairs, slab, wall, button and pressure plate.
+ - Chiseled, polished and brick variants of Warped Netherrack.
