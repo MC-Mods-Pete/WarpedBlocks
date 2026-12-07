@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "warpedblocks:warped_netherrack"
+  },
+  "pattern": [
+    "WWW"
+  ],
+  "result": {
+    "count": 6,
+    "id": "warpedblocks:warped_netherrack_slab"
+  },
+  "show_notification": true
+}

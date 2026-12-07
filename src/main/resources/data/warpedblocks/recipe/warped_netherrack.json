@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "minecraft:warped_fungus",
+    "N": "minecraft:netherrack"
+  },
+  "pattern": [
+    "NNN",
+    "NFN",
+    "NNN"
+  ],
+  "result": {
+    "count": 8,
+    "id": "warpedblocks:warped_netherrack"
+  },
+  "show_notification": true
+}

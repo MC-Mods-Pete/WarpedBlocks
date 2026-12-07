@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "warpedblocks:warped_netherrack"
+  ],
+  "result": {
+    "id": "warpedblocks:warped_netherrack_button"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "W": "warpedblocks:warped_netherrack"
+  },
+  "pattern": [
+    "WW"
+  ],
+  "result": {
+    "id": "warpedblocks:warped_netherrack_pressure_plate"
+  },
+  "show_notification": true
+}
