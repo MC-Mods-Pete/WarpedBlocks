@@ -24,7 +24,7 @@ public class ModBlockLootTables extends BlockLootSubProvider {
     protected void generate() {
         this.dropSelf(ModBlocks.WARPED_NETHERRACK.get());
         this.dropSelf(ModBlocks.WARPED_NETHERRACK_STAIRS.get());
-        this.dropSelf(ModBlocks.WARPED_NETHERRACK_SLAB.get());
+        this.add(ModBlocks.WARPED_NETHERRACK_SLAB.get(), this::createSlabItemTable);
         this.dropSelf(ModBlocks.WARPED_NETHERRACK_WALL.get());
         this.dropSelf(ModBlocks.WARPED_NETHERRACK_BUTTON.get());
         this.dropSelf(ModBlocks.WARPED_NETHERRACK_PLATE.get());
@@ -32,14 +32,14 @@ public class ModBlockLootTables extends BlockLootSubProvider {
 
         this.dropSelf(ModBlocks.POLISHED_WARPED_NETHERRACK.get());
         this.dropSelf(ModBlocks.POLISHED_WARPED_NETHERRACK_STAIRS.get());
-        this.dropSelf(ModBlocks.POLISHED_WARPED_NETHERRACK_SLAB.get());
+        this.add(ModBlocks.POLISHED_WARPED_NETHERRACK_SLAB.get(), this::createSlabItemTable);
         this.dropSelf(ModBlocks.POLISHED_WARPED_NETHERRACK_WALL.get());
         this.dropSelf(ModBlocks.POLISHED_WARPED_NETHERRACK_BUTTON.get());
         this.dropSelf(ModBlocks.POLISHED_WARPED_NETHERRACK_PLATE.get());
 
         this.dropSelf(ModBlocks.WARPED_NETHERRACK_BRICKS.get());
         this.dropSelf(ModBlocks.WARPED_NETHERRACK_BRICK_STAIRS.get());
-        this.dropSelf(ModBlocks.WARPED_NETHERRACK_BRICK_SLAB.get());
+        this.add(ModBlocks.WARPED_NETHERRACK_BRICK_SLAB.get(), this::createSlabItemTable);
         this.dropSelf(ModBlocks.WARPED_NETHERRACK_BRICK_WALL.get());
 
         this.dropSelf(ModBlocks.WARPED_STONE.get());
