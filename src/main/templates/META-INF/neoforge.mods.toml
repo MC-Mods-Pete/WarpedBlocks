@@ -34,8 +34,11 @@ displayName="${mod_name}" #mandatory
 # A URL for the "homepage" for this mod, displayed in the mod UI
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
 
-# A file name (in the root of the mod JAR) containing a logo for display
-logoFile= "${mod_id}.png" #optional
+# File names (in the root of the mod JAR) of the icon (square) and banner (wide) for the mod list.
+# logoFile is deprecated since NeoForge 26.2, but launchers like Prism still read only logoFile.
+iconFile= "${mod_id}.png"
+bannerFile= "${mod_id}.png"
+logoFile= "${mod_id}.png"
 
 # A text field displayed in the mod UI
 #credits="" #optional

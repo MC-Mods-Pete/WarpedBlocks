@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "warpedblocks:polished_warped_netherrack_stairs"
+        "recipes": "warpedblocks:polished_warped_netherrack_stairs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
