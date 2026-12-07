@@ -3,14 +3,15 @@
   "category": "building",
   "key": {
     "W": {
-      "item": "warpedblocks:polished_warped_netherrack"
+      "item": "warpedblocks:warped_netherrack_slab"
     }
   },
   "pattern": [
-    "WW"
+    "W",
+    "W"
   ],
   "result": {
-    "item": "warpedblocks:polished_warped_netherrack_pressure_plate"
+    "id": "warpedblocks:chiseled_warped_netherrack"
   },
   "show_notification": true
 }

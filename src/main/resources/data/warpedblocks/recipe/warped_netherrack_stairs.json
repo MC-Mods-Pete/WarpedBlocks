@@ -3,16 +3,17 @@
   "category": "building",
   "key": {
     "W": {
-      "item": "warpedblocks:polished_warped_netherrack"
+      "item": "warpedblocks:warped_netherrack"
     }
   },
   "pattern": [
-    "WWW",
+    "W  ",
+    "WW ",
     "WWW"
   ],
   "result": {
-    "count": 6,
-    "item": "warpedblocks:polished_warped_netherrack_wall"
+    "count": 4,
+    "id": "warpedblocks:warped_netherrack_stairs"
   },
   "show_notification": true
 }

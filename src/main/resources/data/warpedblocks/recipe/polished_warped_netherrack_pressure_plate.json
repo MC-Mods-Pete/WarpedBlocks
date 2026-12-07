@@ -7,11 +7,10 @@
     }
   },
   "pattern": [
-    "WWW"
+    "WW"
   ],
   "result": {
-    "count": 6,
-    "item": "warpedblocks:polished_warped_netherrack_slab"
+    "id": "warpedblocks:polished_warped_netherrack_pressure_plate"
   },
   "show_notification": true
 }

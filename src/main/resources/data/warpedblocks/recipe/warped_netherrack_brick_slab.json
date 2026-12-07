@@ -3,15 +3,15 @@
   "category": "building",
   "key": {
     "W": {
-      "item": "warpedblocks:warped_netherrack_slab"
+      "item": "warpedblocks:warped_netherrack_bricks"
     }
   },
   "pattern": [
-    "W",
-    "W"
+    "WWW"
   ],
   "result": {
-    "item": "warpedblocks:chiseled_warped_netherrack"
+    "count": 6,
+    "id": "warpedblocks:warped_netherrack_brick_slab"
   },
   "show_notification": true
 }

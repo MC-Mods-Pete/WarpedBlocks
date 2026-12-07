@@ -7,13 +7,12 @@
     }
   },
   "pattern": [
-    "W  ",
-    "WW ",
-    "WWW"
+    "WW",
+    "WW"
   ],
   "result": {
     "count": 4,
-    "item": "warpedblocks:polished_warped_netherrack_stairs"
+    "id": "warpedblocks:warped_netherrack_bricks"
   },
   "show_notification": true
 }

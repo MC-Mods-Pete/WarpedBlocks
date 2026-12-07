@@ -3,14 +3,17 @@
   "category": "building",
   "key": {
     "W": {
-      "item": "warpedblocks:warped_netherrack"
+      "item": "warpedblocks:polished_warped_netherrack"
     }
   },
   "pattern": [
-    "WW"
+    "W  ",
+    "WW ",
+    "WWW"
   ],
   "result": {
-    "item": "warpedblocks:warped_netherrack_pressure_plate"
+    "count": 4,
+    "id": "warpedblocks:polished_warped_netherrack_stairs"
   },
   "show_notification": true
 }

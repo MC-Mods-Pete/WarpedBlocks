@@ -3,7 +3,7 @@
   "category": "building",
   "key": {
     "W": {
-      "item": "warpedblocks:warped_netherrack_bricks"
+      "item": "warpedblocks:polished_warped_netherrack"
     }
   },
   "pattern": [
@@ -11,7 +11,7 @@
   ],
   "result": {
     "count": 6,
-    "item": "warpedblocks:warped_netherrack_brick_slab"
+    "id": "warpedblocks:polished_warped_netherrack_slab"
   },
   "show_notification": true
 }

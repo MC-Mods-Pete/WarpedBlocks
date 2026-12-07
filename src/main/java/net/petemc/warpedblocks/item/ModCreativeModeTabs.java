@@ -12,7 +12,7 @@ import net.petemc.warpedblocks.block.ModBlocks;
 
 public class ModCreativeModeTabs {
     public static final ItemGroup WARPED_BLOCK_TAB = Registry.register(Registries.ITEM_GROUP,
-            new Identifier(WarpedBlocks.MOD_ID, "warped_blocks_tab"),
+            Identifier.of(WarpedBlocks.MOD_ID, "warped_blocks_tab"),
             FabricItemGroup.builder().displayName(Text.translatable("creativetab.warpedblocks_tab"))
                     .icon(() -> new ItemStack(ModBlocks.WARPED_NETHERRACK)).entries((displayContext, entries) -> {
                         entries.add(ModBlocks.WARPED_NETHERRACK);

@@ -1,16 +1,23 @@
 package net.petemc.warpedblocks.block;
 
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.*;
 import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.sound.BlockSoundGroup;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Identifier;
 import net.petemc.warpedblocks.WarpedBlocks;
 
 public class ModBlocks {
+    // Since 1.21, BlockSetType.STONE pressure plates only react to mobs; this set keeps "everything".
+    private static final BlockSetType WARPED_NETHERRACK_SET = new BlockSetType("warped_netherrack", true, true, false,
+            BlockSetType.ActivationRule.EVERYTHING, BlockSoundGroup.NETHERRACK,
+            SoundEvents.BLOCK_IRON_DOOR_CLOSE, SoundEvents.BLOCK_IRON_DOOR_OPEN, SoundEvents.BLOCK_IRON_TRAPDOOR_CLOSE, SoundEvents.BLOCK_IRON_TRAPDOOR_OPEN,
+            SoundEvents.BLOCK_STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.BLOCK_STONE_PRESSURE_PLATE_CLICK_ON,
+            SoundEvents.BLOCK_STONE_BUTTON_CLICK_OFF, SoundEvents.BLOCK_STONE_BUTTON_CLICK_ON);
+
     public static final Block WARPED_NETHERRACK = registerBlock("warped_netherrack",
             new Block(netherrackSettings(Blocks.TUFF)));
     public static final Block WARPED_NETHERRACK_STAIRS = registerBlock("warped_netherrack_stairs",
@@ -20,10 +27,9 @@ public class ModBlocks {
     public static final Block WARPED_NETHERRACK_WALL = registerBlock("warped_netherrack_wall",
             new WallBlock(netherrackSettings(Blocks.TUFF)));
     public static final Block WARPED_NETHERRACK_BUTTON = registerBlock("warped_netherrack_button",
-            new ButtonBlock(netherrackSettings(Blocks.STONE_BUTTON), BlockSetType.STONE, 10, true));
+            new ButtonBlock(BlockSetType.STONE, 10, netherrackSettings(Blocks.STONE_BUTTON)));
     public static final Block WARPED_NETHERRACK_PLATE = registerBlock("warped_netherrack_pressure_plate",
-            new PressurePlateBlock(PressurePlateBlock.ActivationRule.EVERYTHING, netherrackSettings(Blocks.TUFF),
-                    BlockSetType.STONE));
+            new PressurePlateBlock(WARPED_NETHERRACK_SET, netherrackSettings(Blocks.TUFF)));
     public static final Block CHISELED_WARPED_NETHERRACK = registerBlock("chiseled_warped_netherrack",
             new PillarBlock(netherrackSettings(Blocks.TUFF)));
 
@@ -37,10 +43,9 @@ public class ModBlocks {
     public static final Block POLISHED_WARPED_NETHERRACK_WALL = registerBlock("polished_warped_netherrack_wall",
             new WallBlock(netherrackSettings(Blocks.TUFF)));
     public static final Block POLISHED_WARPED_NETHERRACK_BUTTON = registerBlock("polished_warped_netherrack_button",
-            new ButtonBlock(netherrackSettings(Blocks.STONE_BUTTON), BlockSetType.STONE, 10, true));
+            new ButtonBlock(BlockSetType.STONE, 10, netherrackSettings(Blocks.STONE_BUTTON)));
     public static final Block POLISHED_WARPED_NETHERRACK_PLATE = registerBlock("polished_warped_netherrack_pressure_plate",
-            new PressurePlateBlock(PressurePlateBlock.ActivationRule.EVERYTHING, netherrackSettings(Blocks.TUFF),
-                    BlockSetType.STONE));
+            new PressurePlateBlock(WARPED_NETHERRACK_SET, netherrackSettings(Blocks.TUFF)));
 
 
     public static final Block WARPED_NETHERRACK_BRICKS = registerBlock("warped_netherrack_bricks",
@@ -54,17 +59,17 @@ public class ModBlocks {
 
 
     public static final Block WARPED_STONE = registerBlock("warped_stone",
-            new Block(FabricBlockSettings.copyOf(Blocks.STONE).sounds(BlockSoundGroup.STONE)));
+            new Block(AbstractBlock.Settings.copy(Blocks.STONE).sounds(BlockSoundGroup.STONE)));
 
 
-    private static FabricBlockSettings netherrackSettings(Block copyFrom) {
-        return FabricBlockSettings.copyOf(copyFrom).sounds(BlockSoundGroup.NETHERRACK);
+    private static AbstractBlock.Settings netherrackSettings(Block copyFrom) {
+        return AbstractBlock.Settings.copy(copyFrom).sounds(BlockSoundGroup.NETHERRACK);
     }
 
     private static Block registerBlock(String name, Block block) {
-        Registry.register(Registries.ITEM, new Identifier(WarpedBlocks.MOD_ID, name),
-                new BlockItem(block, new FabricItemSettings()));
-        return Registry.register(Registries.BLOCK, new Identifier(WarpedBlocks.MOD_ID, name), block);
+        Registry.register(Registries.ITEM, Identifier.of(WarpedBlocks.MOD_ID, name),
+                new BlockItem(block, new Item.Settings()));
+        return Registry.register(Registries.BLOCK, Identifier.of(WarpedBlocks.MOD_ID, name), block);
     }
 
     public static void registerModBlocks() {

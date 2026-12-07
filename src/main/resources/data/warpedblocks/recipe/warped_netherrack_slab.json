@@ -7,12 +7,11 @@
     }
   },
   "pattern": [
-    "WWW",
     "WWW"
   ],
   "result": {
     "count": 6,
-    "item": "warpedblocks:warped_netherrack_wall"
+    "id": "warpedblocks:warped_netherrack_slab"
   },
   "show_notification": true
 }
