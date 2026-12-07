@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "warpedblocks:warped_netherrack_bricks"
+        "recipes": "warpedblocks:warped_netherrack_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
