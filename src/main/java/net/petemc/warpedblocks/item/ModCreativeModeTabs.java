@@ -1,46 +1,41 @@
 package net.petemc.warpedblocks.item;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import net.petemc.warpedblocks.WarpedBlocks;
 import net.petemc.warpedblocks.block.ModBlocks;
 
 public class ModCreativeModeTabs {
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, WarpedBlocks.MOD_ID);
+    public static final ItemGroup WARPED_BLOCK_TAB = Registry.register(Registries.ITEM_GROUP,
+            new Identifier(WarpedBlocks.MOD_ID, "warped_blocks_tab"),
+            FabricItemGroup.builder().displayName(Text.translatable("creativetab.warpedblocks_tab"))
+                    .icon(() -> new ItemStack(ModBlocks.WARPED_NETHERRACK)).entries((displayContext, entries) -> {
+                        entries.add(ModBlocks.WARPED_NETHERRACK);
+                        entries.add(ModBlocks.WARPED_NETHERRACK_STAIRS);
+                        entries.add(ModBlocks.WARPED_NETHERRACK_SLAB);
+                        entries.add(ModBlocks.WARPED_NETHERRACK_WALL);
+                        entries.add(ModBlocks.WARPED_NETHERRACK_BUTTON);
+                        entries.add(ModBlocks.WARPED_NETHERRACK_PLATE);
+                        entries.add(ModBlocks.CHISELED_WARPED_NETHERRACK);
+                        entries.add(ModBlocks.POLISHED_WARPED_NETHERRACK);
+                        entries.add(ModBlocks.POLISHED_WARPED_NETHERRACK_STAIRS);
+                        entries.add(ModBlocks.POLISHED_WARPED_NETHERRACK_SLAB);
+                        entries.add(ModBlocks.POLISHED_WARPED_NETHERRACK_WALL);
+                        entries.add(ModBlocks.POLISHED_WARPED_NETHERRACK_BUTTON);
+                        entries.add(ModBlocks.POLISHED_WARPED_NETHERRACK_PLATE);
+                        entries.add(ModBlocks.WARPED_NETHERRACK_BRICKS);
+                        entries.add(ModBlocks.WARPED_NETHERRACK_BRICK_STAIRS);
+                        entries.add(ModBlocks.WARPED_NETHERRACK_BRICK_SLAB);
+                        entries.add(ModBlocks.WARPED_NETHERRACK_BRICK_WALL);
+                        //entries.add(ModBlocks.WARPED_STONE);
+                    }).build());
 
-    public static final RegistryObject<CreativeModeTab> WARPED_BLOCK_TAB = CREATIVE_MODE_TABS.register("warped_blocks_tab",
-            () -> CreativeModeTab.builder().icon(() -> new ItemStack(ModBlocks.WARPED_NETHERRACK.get()))
-                    .title(Component.translatable("creativetab.warpedblocks_tab"))
-                    .displayItems((pParameters, pOutput) -> {
-                        pOutput.accept(ModBlocks.WARPED_NETHERRACK.get());
-                        pOutput.accept(ModBlocks.WARPED_NETHERRACK_STAIRS.get());
-                        pOutput.accept(ModBlocks.WARPED_NETHERRACK_SLAB.get());
-                        pOutput.accept(ModBlocks.WARPED_NETHERRACK_WALL.get());
-                        pOutput.accept(ModBlocks.WARPED_NETHERRACK_BUTTON.get());
-                        pOutput.accept(ModBlocks.WARPED_NETHERRACK_PLATE.get());
-                        pOutput.accept(ModBlocks.CHISELED_WARPED_NETHERRACK.get());
-                        pOutput.accept(ModBlocks.POLISHED_WARPED_NETHERRACK.get());
-                        pOutput.accept(ModBlocks.POLISHED_WARPED_NETHERRACK_STAIRS.get());
-                        pOutput.accept(ModBlocks.POLISHED_WARPED_NETHERRACK_SLAB.get());
-                        pOutput.accept(ModBlocks.POLISHED_WARPED_NETHERRACK_WALL.get());
-                        pOutput.accept(ModBlocks.POLISHED_WARPED_NETHERRACK_BUTTON.get());
-                        pOutput.accept(ModBlocks.POLISHED_WARPED_NETHERRACK_PLATE.get());
-                        pOutput.accept(ModBlocks.WARPED_NETHERRACK_BRICKS.get());
-                        pOutput.accept(ModBlocks.WARPED_NETHERRACK_BRICK_STAIRS.get());
-                        pOutput.accept(ModBlocks.WARPED_NETHERRACK_BRICK_SLAB.get());
-                        pOutput.accept(ModBlocks.WARPED_NETHERRACK_BRICK_WALL.get());
-                        //pOutput.accept(ModBlocks.WARPED_STONE.get());
-                    })
-                    .build());
-
-
-    public static void register(IEventBus eventBus) {
-        CREATIVE_MODE_TABS.register(eventBus);
+    public static void registerItemGroups() {
+        WarpedBlocks.LOGGER.info("Registering Item Groups for " + WarpedBlocks.MOD_ID);
     }
 }

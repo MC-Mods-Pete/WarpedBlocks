@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "${mod_id}",
+	"version": "${version}",
+	"name": "${mod_name}",
+	"description": "This mod adds warped blocks to the game.",
+	"authors": [
+		"MC Mods Pete, mcmods.pete@gmail.com"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/warped-blocks",
+		"sources": "https://github.com/MC-Mods-Pete/WarpedBlocks",
+		"issues": "https://github.com/MC-Mods-Pete/WarpedBlocks/issues"
+	},
+	"license": "All rights reserved",
+	"icon": "${mod_id}.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.petemc.warpedblocks.WarpedBlocks"
+		]
+	},
+	"depends": {
+		"fabricloader": "${fabric_version_range}",
+		"minecraft": "${mc_version_range}",
+		"java": "${java_version_range}",
+		"fabric-api": "*"
+	}
+}
