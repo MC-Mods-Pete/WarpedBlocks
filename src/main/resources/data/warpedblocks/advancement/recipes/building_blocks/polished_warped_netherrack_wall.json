@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "warpedblocks:polished_warped_netherrack"
-            ]
+            "items": "warpedblocks:polished_warped_netherrack"
           }
         ]
       },

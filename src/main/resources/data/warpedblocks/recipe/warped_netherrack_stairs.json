@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "W": {
-      "item": "warpedblocks:warped_netherrack"
-    }
+    "W": "warpedblocks:warped_netherrack"
   },
   "pattern": [
     "W  ",

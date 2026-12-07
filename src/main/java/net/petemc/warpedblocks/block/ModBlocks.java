@@ -1,8 +1,6 @@
 package net.petemc.warpedblocks.block;
 
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -12,6 +10,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.petemc.warpedblocks.WarpedBlocks;
 import net.petemc.warpedblocks.item.ModItems;
 
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class ModBlocks {
@@ -26,56 +25,58 @@ public class ModBlocks {
             SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
 
     public static final DeferredBlock<Block> WARPED_NETHERRACK = registerBlock("warped_netherrack",
-            () -> new Block(netherrackProperties(Blocks.TUFF)));
+            Block::new, () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> WARPED_NETHERRACK_STAIRS = registerBlock("warped_netherrack_stairs",
-            () -> new StairBlock(ModBlocks.WARPED_NETHERRACK.get().defaultBlockState(), netherrackProperties(Blocks.TUFF)));
+            p -> new StairBlock(ModBlocks.WARPED_NETHERRACK.get().defaultBlockState(), p), () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> WARPED_NETHERRACK_SLAB = registerBlock("warped_netherrack_slab",
-            () -> new SlabBlock(netherrackProperties(Blocks.TUFF)));
+            SlabBlock::new, () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> WARPED_NETHERRACK_WALL = registerBlock("warped_netherrack_wall",
-            () -> new WallBlock(netherrackProperties(Blocks.TUFF)));
+            WallBlock::new, () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> WARPED_NETHERRACK_BUTTON = registerBlock("warped_netherrack_button",
-            () -> new ButtonBlock(BlockSetType.STONE, 10, netherrackProperties(Blocks.STONE_BUTTON)));
+            p -> new ButtonBlock(BlockSetType.STONE, 10, p), () -> netherrackProperties(Blocks.STONE_BUTTON));
     public static final DeferredBlock<Block> WARPED_NETHERRACK_PLATE = registerBlock("warped_netherrack_pressure_plate",
-            () -> new PressurePlateBlock(WARPED_NETHERRACK_SET, netherrackProperties(Blocks.TUFF)));
+            p -> new PressurePlateBlock(WARPED_NETHERRACK_SET, p), () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> CHISELED_WARPED_NETHERRACK = registerBlock("chiseled_warped_netherrack",
-            () -> new RotatedPillarBlock(netherrackProperties(Blocks.TUFF)));
+            RotatedPillarBlock::new, () -> netherrackProperties(Blocks.TUFF));
 
 
     public static final DeferredBlock<Block> POLISHED_WARPED_NETHERRACK = registerBlock("polished_warped_netherrack",
-            () -> new Block(netherrackProperties(Blocks.TUFF)));
+            Block::new, () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> POLISHED_WARPED_NETHERRACK_STAIRS = registerBlock("polished_warped_netherrack_stairs",
-            () -> new StairBlock(ModBlocks.POLISHED_WARPED_NETHERRACK.get().defaultBlockState(), netherrackProperties(Blocks.TUFF)));
+            p -> new StairBlock(ModBlocks.POLISHED_WARPED_NETHERRACK.get().defaultBlockState(), p), () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> POLISHED_WARPED_NETHERRACK_SLAB = registerBlock("polished_warped_netherrack_slab",
-            () -> new SlabBlock(netherrackProperties(Blocks.TUFF)));
+            SlabBlock::new, () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> POLISHED_WARPED_NETHERRACK_WALL = registerBlock("polished_warped_netherrack_wall",
-            () -> new WallBlock(netherrackProperties(Blocks.TUFF)));
+            WallBlock::new, () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> POLISHED_WARPED_NETHERRACK_BUTTON = registerBlock("polished_warped_netherrack_button",
-            () -> new ButtonBlock(BlockSetType.STONE, 10, netherrackProperties(Blocks.STONE_BUTTON)));
+            p -> new ButtonBlock(BlockSetType.STONE, 10, p), () -> netherrackProperties(Blocks.STONE_BUTTON));
     public static final DeferredBlock<Block> POLISHED_WARPED_NETHERRACK_PLATE = registerBlock("polished_warped_netherrack_pressure_plate",
-            () -> new PressurePlateBlock(WARPED_NETHERRACK_SET, netherrackProperties(Blocks.TUFF)));
+            p -> new PressurePlateBlock(WARPED_NETHERRACK_SET, p), () -> netherrackProperties(Blocks.TUFF));
 
 
     public static final DeferredBlock<Block> WARPED_NETHERRACK_BRICKS = registerBlock("warped_netherrack_bricks",
-            () -> new Block(netherrackProperties(Blocks.TUFF)));
+            Block::new, () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> WARPED_NETHERRACK_BRICK_STAIRS = registerBlock("warped_netherrack_brick_stairs",
-            () -> new StairBlock(ModBlocks.WARPED_NETHERRACK_BRICKS.get().defaultBlockState(), netherrackProperties(Blocks.TUFF)));
+            p -> new StairBlock(ModBlocks.WARPED_NETHERRACK_BRICKS.get().defaultBlockState(), p), () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> WARPED_NETHERRACK_BRICK_SLAB = registerBlock("warped_netherrack_brick_slab",
-            () -> new SlabBlock(netherrackProperties(Blocks.TUFF)));
+            SlabBlock::new, () -> netherrackProperties(Blocks.TUFF));
     public static final DeferredBlock<Block> WARPED_NETHERRACK_BRICK_WALL = registerBlock("warped_netherrack_brick_wall",
-            () -> new WallBlock(netherrackProperties(Blocks.TUFF)));
+            WallBlock::new, () -> netherrackProperties(Blocks.TUFF));
 
 
+    // Hidden placeholder: no recipe, not in the creative tab
     public static final DeferredBlock<Block> WARPED_STONE = registerBlock("warped_stone",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).sound(SoundType.STONE)));
+            Block::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).sound(SoundType.STONE));
 
 
     private static BlockBehaviour.Properties netherrackProperties(Block copyFrom) {
         return BlockBehaviour.Properties.ofFullCopy(copyFrom).sound(SoundType.NETHERRACK);
     }
 
-    private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
-        DeferredBlock<T> toReturn = BLOCKS.register(name, block);
-        ModItems.ITEMS.register(name, () -> new BlockItem(toReturn.get(), new Item.Properties()));
+    private static DeferredBlock<Block> registerBlock(String name, Function<BlockBehaviour.Properties, Block> factory,
+                                                      Supplier<BlockBehaviour.Properties> properties) {
+        DeferredBlock<Block> toReturn = BLOCKS.registerBlock(name, factory, properties);
+        ModItems.ITEMS.registerSimpleBlockItem(name, toReturn);
         return toReturn;
     }
 
