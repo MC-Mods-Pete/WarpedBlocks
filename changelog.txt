@@ -1,6 +1,14 @@
 Warped Blocks Changelog
 =======================
 
+1.0.3-Fabric-mc26.3
+-------------------
+New
+ - Support for Minecraft 26.3
+
+Fixes
+ - Double slabs (two slabs on top of each other) now drop both slabs when broken
+
 1.0.2-Forge-mc1.20.1
 --------------------
 Changes
