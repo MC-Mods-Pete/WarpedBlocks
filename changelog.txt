@@ -1,6 +1,11 @@
 Warped Blocks Changelog
 =======================
 
+1.0.3-Fabric-mc26.4
+-------------------
+New
+ - Support for Minecraft 26.4
+
 1.0.3-Fabric-mc26.3
 -------------------
 New
