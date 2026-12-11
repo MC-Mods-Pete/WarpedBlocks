@@ -2,6 +2,7 @@ package net.petemc.warpedblocks.block;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.neoforged.bus.api.IEventBus;
@@ -18,8 +19,8 @@ public class ModBlocks {
             DeferredRegister.createBlocks(WarpedBlocks.MOD_ID);
 
     // Like BlockSetType.STONE, but pressure plates react to everything (items too), as in 1.20.1
-    private static final BlockSetType WARPED_NETHERRACK_SET = new BlockSetType("warped_netherrack", true, true, false,
-            BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.NETHERRACK,
+    private static final BlockSetType WARPED_NETHERRACK_SET = new BlockSetType(true, true, false,
+            BlockSetType.PressurePlateSensitivity.EVERYTHING, BlockSoundSets.NETHERRACK,
             SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN,
             SoundEvents.STONE_PRESSURE_PLATE_CLICK_OFF, SoundEvents.STONE_PRESSURE_PLATE_CLICK_ON,
             SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON);
@@ -66,11 +67,11 @@ public class ModBlocks {
 
     // Hidden placeholder: no recipe, not in the creative tab
     public static final DeferredBlock<Block> WARPED_STONE = registerBlock("warped_stone",
-            Block::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).sound(SoundType.STONE));
+            Block::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).sound(BlockSoundSets.STONE));
 
 
     private static BlockBehaviour.Properties netherrackProperties(Block copyFrom) {
-        return BlockBehaviour.Properties.ofFullCopy(copyFrom).sound(SoundType.NETHERRACK);
+        return BlockBehaviour.Properties.ofFullCopy(copyFrom).sound(BlockSoundSets.NETHERRACK);
     }
 
     private static DeferredBlock<Block> registerBlock(String name, Function<BlockBehaviour.Properties, Block> factory,
